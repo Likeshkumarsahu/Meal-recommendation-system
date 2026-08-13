@@ -25,9 +25,12 @@ A Flask-based web application that recommends personalized meals based on your d
 ```
 .
 ├── app.py               # Flask application (routes + recommendation logic)
-├── Meals.csv            # Recipe dataset (Food.com / RecipeNLG format)
+├── Meals_small.csv      # Committed sample dataset (5,000 rows) - repo runs out of the box
+├── Meals.csv            # Full dataset (~700 MB, gitignored - add locally for more recipes)
 ├── Main.ipynb           # Jupyter notebook: data exploration & ML approach
 ├── requirements.txt     # Python dependencies
+├── scripts/
+│   └── trim_dataset.py  # Regenerates Meals_small.csv from Meals.csv
 ├── README.md
 ├── static/
 │   ├── nourishai.css    # Homepage styles
@@ -97,21 +100,27 @@ Then open **http://127.0.0.1:5000** in your browser.
 jupyter notebook Main.ipynb
 ```
 
-## 📊 Using the Full Dataset
+## 📊 Dataset
 
-By default the app loads only the **first 1,000 rows** of `Meals.csv` for fast testing:
+The app picks the dataset automatically at startup:
 
-```python
-df = pd.read_csv(os.path.join(BASE_DIR, "Meals.csv"), nrows=1000)
+1. The `MEALS_CSV` environment variable, if set.
+2. `Meals.csv` (full dataset) if present locally.
+3. `Meals_small.csv` (a committed 5,000-row sample) as a fallback so a fresh clone runs out of the box.
+
+The full `Meals.csv` (~700 MB) is **not** committed to the repository because it exceeds GitHub's 100 MB per-file limit — it is gitignored.
+
+To regenerate the sample dataset:
+
+```bash
+python scripts/trim_dataset.py --rows 5000
 ```
 
-To use the entire dataset (300k+ recipes), remove the `nrows=1000` argument:
+To use the full dataset locally, either drop `Meals.csv` next to `app.py`, or point to it explicitly:
 
-```python
-df = pd.read_csv(os.path.join(BASE_DIR, "Meals.csv"))
+```bash
+MEALS_CSV=/path/to/Meals.csv python app.py
 ```
-
-> ⚠️ The full file is large (~700 MB). Loading it takes longer and uses more memory.
 
 ## 🧠 How It Works
 
