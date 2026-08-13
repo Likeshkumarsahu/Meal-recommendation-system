@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meal Recommendation</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', 'Segoe UI', Tahoma, sans-serif;
+            background: linear-gradient(135deg, #eef1ff 0%, #f7f2ff 100%);
+            min-height: 100vh;
+            color: #333;
+            padding: 3rem 1.5rem;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+
+        .page-header h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .page-header p {
+            color: #6b7280;
+            margin-top: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 1fr 1.15fr;
+            gap: 2rem;
+            max-width: 1150px;
+            margin: 0 auto;
+            align-items: start;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 22px;
+            box-shadow: 0 18px 45px rgba(102, 126, 234, 0.14);
+            padding: 2.2rem;
+        }
+
+        .card h2 {
+            font-size: 1.25rem;
+            font-weight: 600;
+            color: #444;
+            margin-bottom: 0.25rem;
+        }
+
+        .card .sub {
+            font-size: 0.85rem;
+            color: #9aa0b0;
+            margin-bottom: 1.6rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.15rem;
+        }
+
+        label {
+            display: block;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: #555;
+            margin-bottom: 0.4rem;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 0.85rem 1rem;
+            border: 2px solid #e6e9f2;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-family: inherit;
+            background: #f8f9fe;
+            transition: all 0.2s ease;
+        }
+
+        input[type="number"]:focus {
+            outline: none;
+            border-color: #667eea;
+            background: #ffffff;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.12);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 0.95rem;
+            border: none;
+            border-radius: 12px;
+            font-size: 1.05rem;
+            font-weight: 600;
+            font-family: inherit;
+            color: #ffffff;
+            cursor: pointer;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.35);
+            transition: all 0.2s ease;
+            margin-top: 0.5rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 14px 30px rgba(102, 126, 234, 0.42);
+        }
+
+        .result-card {
+            min-height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .placeholder {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: #a0a6b8;
+            padding: 3rem 1rem;
+        }
+
+        .placeholder .icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .placeholder p {
+            font-size: 0.95rem;
+            max-width: 280px;
+            line-height: 1.7;
+        }
+
+        .meal-card {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+        }
+
+        .meal-chip {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #667eea;
+            background: rgba(102, 126, 234, 0.12);
+            padding: 0.3rem 0.9rem;
+            border-radius: 999px;
+            margin-bottom: 1rem;
+        }
+
+        .meal-img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 16px;
+            background: linear-gradient(135deg, #eef0f8, #e3e5f0);
+            margin-bottom: 1.1rem;
+        }
+
+        .meal-card h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+
+        .details {
+            max-height: 340px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 0.8rem;
+            padding-right: 0.2rem;
+        }
+
+        .detail {
+            background: #f7f8fd;
+            border-radius: 12px;
+            border-left: 4px solid #667eea;
+            padding: 0.9rem 1rem;
+            text-align: left;
+        }
+
+        .detail h4 {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: #667eea;
+            margin-bottom: 0.3rem;
+        }
+
+        .detail p {
+            font-size: 0.9rem;
+            color: #555;
+            line-height: 1.65;
+            word-break: break-word;
+            white-space: pre-wrap;
+        }
+
+        .error-card {
+            color: #d64545;
+            text-align: center;
+        }
+
+        .error-card h2 {
+            color: #d64545;
+            margin-bottom: 0.5rem;
+        }
+
+        @media (max-width: 900px) {
+            body {
+                padding: 2rem 1rem;
+            }
+
+            .layout {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header h1 {
+                font-size: 1.7rem;
+            }
+
+            .meal-img {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="page-header">
+        <h1>🍽️ Meal Recommendation</h1>
+        <p>Get personalized meal suggestions based on your nutritional needs</p>
+    </header>
+
+    <div class="layout">
+        <div class="card">
+            <h2>Your Nutrition Profile</h2>
+            <p class="sub">Enter your daily targets and we will match the perfect meal for you.</p>
+            <form method="POST" action="/main">
+                <div class="form-group">
+                    <label for="calories">Calories (kcal)</label>
+                    <input type="number" step="any" name="calories" id="calories" placeholder="e.g., 500" required />
+                </div>
+                <div class="form-group">
+                    <label for="fats">Fats (g)</label>
+                    <input type="number" step="any" name="fats" id="fats" placeholder="e.g., 20" required />
+                </div>
+                <div class="form-group">
+                    <label for="carbs">Carbohydrates (g)</label>
+                    <input type="number" step="any" name="carbs" id="carbs" placeholder="e.g., 50" required />
+                </div>
+                <div class="form-group">
+                    <label for="fiber">Fiber (g)</label>
+                    <input type="number" step="any" name="fiber" id="fiber" placeholder="e.g., 5" required />
+                </div>
+                <div class="form-group">
+                    <label for="protein">Protein (g)</label>
+                    <input type="number" step="any" name="protein" id="protein" placeholder="e.g., 25" required />
+                </div>
+                <button class="btn" type="submit">Get My Recommendation</button>
+            </form>
+        </div>
+
+        <div class="card result-card">
+            {% if not recommendation %}
+            <div class="placeholder">
+                <div class="icon">🍽️</div>
+                <p>Enter your nutritional values above and click <strong>Get My Recommendation</strong> to see your personalized meal.</p>
+            </div>
+            {% elif recommendation.get('error') %}
+            <div class="error-card">
+                <h2>❌ Error</h2>
+                <p>{{ recommendation.error }}</p>
+            </div>
+            {% else %}
+            <div class="meal-card">
+                <span class="meal-chip">✨ Recommended Meal</span>
+                {% if recommendation.image_url %}
+                <img src="{{ recommendation.image_url }}" alt="{{ recommendation.name }}" class="meal-img"
+                    onerror="this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSIjZGRkIi8+PHRleHQgeD0iNTAlIiB5PSI1MCUiIGZvbnQtc2l6ZT0iMTgiIGZpbGw9IiM5OTkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGR5PSIuM2VtIj5JbWFnZSBub3QgYXZhaWxhYmxlPC90ZXh0Pjwvc3ZnPg==';" />
+                {% endif %}
+                <h3>{{ recommendation.name }}</h3>
+                <div class="details">
+                    {% if recommendation.description %}
+                    <div class="detail">
+                        <h4>Description</h4>
+                        <p>{{ recommendation.description }}</p>
+                    </div>
+                    {% endif %}
+                    {% if recommendation.keywords %}
+                    <div class="detail">
+                        <h4>Keywords</h4>
+                        <p>{{ recommendation.keywords }}</p>
+                    </div>
+                    {% endif %}
+                    {% if recommendation.recipe_category %}
+                    <div class="detail">
+                        <h4>Category</h4>
+                        <p>{{ recommendation.recipe_category }}</p>
+                    </div>
+                    {% endif %}
+                    {% if recommendation.recipe_ingredient_parts %}
+                    <div class="detail">
+                        <h4>Ingredients</h4>
+                        <p>{{ recommendation.recipe_ingredient_parts }}</p>
+                    </div>
+                    {% endif %}
+                    {% if recommendation.recipe_instructions %}
+                    <div class="detail">
+                        <h4>Instructions</h4>
+                        <p>{{ recommendation.recipe_instructions }}</p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</body>
+</html>

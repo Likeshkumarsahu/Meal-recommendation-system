@@ -1,0 +1,362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rules for a Better Life</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #eef1ff 0%, #f7f2ff 100%);
+            color: #333;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* ---------- Sidebar ---------- */
+        .sidebar {
+            width: 250px;
+            flex-shrink: 0;
+            background: linear-gradient(180deg, #667eea 0%, #764ba2 100%);
+            color: #ffffff;
+            padding: 30px 0;
+            height: 100vh;
+            position: sticky;
+            top: 0;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 25px rgba(102, 126, 234, 0.25);
+        }
+
+        .sidebar h2 {
+            text-align: center;
+            font-size: 1.5rem;
+            letter-spacing: 0.1em;
+            margin-bottom: 30px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .sidebar a {
+            display: block;
+            color: rgba(255, 255, 255, 0.92);
+            text-decoration: none;
+            padding: 13px 30px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            border-left: 4px solid transparent;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-left-color: #ffffff;
+        }
+
+        /* ---------- Content ---------- */
+        .content {
+            flex: 1;
+            padding: 40px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-strip {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #ffffff;
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            margin-bottom: 34px;
+            box-shadow: 0 18px 45px rgba(102, 126, 234, 0.3);
+        }
+
+        .hero-strip h1 {
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .hero-strip p {
+            opacity: 0.92;
+            font-size: 1rem;
+        }
+
+        .card {
+            background: #ffffff;
+            border-radius: 20px;
+            box-shadow: 0 12px 35px rgba(102, 126, 234, 0.12);
+            padding: 34px;
+            margin-bottom: 26px;
+        }
+
+        .card h2 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 16px;
+            color: #444;
+        }
+
+        .card h2 span {
+            color: #667eea;
+        }
+
+        .card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        .card ul {
+            list-style: none;
+            margin-top: 8px;
+        }
+
+        .card ul li {
+            position: relative;
+            padding: 9px 0 9px 30px;
+            color: #555;
+            line-height: 1.7;
+            border-bottom: 1px dashed #eceffa;
+        }
+
+        .card ul li:last-child {
+            border-bottom: none;
+        }
+
+        .card ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            top: 9px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(102, 126, 234, 0.12);
+            color: #667eea;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* ---------- Rule Chart ---------- */
+        .chart {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+        }
+
+        .chart-item {
+            background: #f7f8fd;
+            border-radius: 16px;
+            padding: 24px 16px;
+            text-align: center;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .chart-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 28px rgba(102, 126, 234, 0.2);
+        }
+
+        .chart-item .num {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 12px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #ffffff;
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.35);
+        }
+
+        .chart-item .label {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        @media (max-width: 820px) {
+            body {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: static;
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-around;
+                padding: 14px 10px;
+                box-shadow: none;
+            }
+
+            .sidebar h2 {
+                margin-bottom: 0;
+                font-size: 1.2rem;
+            }
+
+            .sidebar nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 6px;
+            }
+
+            .sidebar a {
+                padding: 8px 14px;
+                border-left: none;
+                border-radius: 999px;
+                font-size: 0.8rem;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .chart {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .hero-strip h1 {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2>RULES</h2>
+        <nav>
+            <a href="#chart">Rule Chart</a>
+            <a href="#basic">Basic Rules</a>
+            <a href="#eating">Eating</a>
+            <a href="#sleeping">Sleeping</a>
+            <a href="#position">Position</a>
+        </nav>
+    </aside>
+
+    <main class="content">
+        <div class="hero-strip">
+            <h1>Rules for a Better Life</h1>
+            <p>Select a topic from the sidebar to learn more.</p>
+        </div>
+
+        <section id="chart" class="card">
+            <h2>📊 Daily Rule Chart</h2>
+            <div class="chart">
+                <div class="chart-item">
+                    <span class="num">9</span>
+                    <span class="label">9000 Steps</span>
+                </div>
+                <div class="chart-item">
+                    <span class="num">8</span>
+                    <span class="label">Glasses of Water</span>
+                </div>
+                <div class="chart-item">
+                    <span class="num">7</span>
+                    <span class="label">Hours of Sleep</span>
+                </div>
+                <div class="chart-item">
+                    <span class="num">6</span>
+                    <span class="label">Minutes of Meditation</span>
+                </div>
+                <div class="chart-item">
+                    <span class="num">5</span>
+                    <span class="label">Fruits &amp; Vegetables</span>
+                </div>
+                <div class="chart-item">
+                    <span class="num">4</span>
+                    <span class="label">Rest Breaks</span>
+                </div>
+                <div class="chart-item">
+                    <span class="num">3</span>
+                    <span class="label">Main Healthy Meals</span>
+                </div>
+                <div class="chart-item">
+                    <span class="num">2</span>
+                    <span class="label">Hour Gap Before Bed</span>
+                </div>
+                <div class="chart-item">
+                    <span class="num">1</span>
+                    <span class="label">Physical Activity</span>
+                </div>
+            </div>
+        </section>
+
+        <section id="basic" class="card">
+            <h2>🥇 Basic Rules of a Healthy Lifestyle</h2>
+            <p>Basic rules of a healthy lifestyle include regular exercise, a balanced diet, and adequate rest. Staying active, eating nutritious food, and maintaining mental well-being contribute to overall health.</p>
+        </section>
+
+        <section id="eating" class="card">
+            <h2>🍎 Eating</h2>
+            <p>Healthy eating is essential for overall well-being. Here are some key points:</p>
+            <ul>
+                <li>Eat a balanced diet with proteins, healthy fats, and complex carbohydrates.</li>
+                <li>Have meals at regular intervals, ideally every 3-4 hours.</li>
+                <li>Start your day with a nutrient-rich breakfast.</li>
+                <li>Avoid heavy meals before bedtime to aid digestion.</li>
+                <li>Include fresh fruits and vegetables in every meal.</li>
+                <li>Drink plenty of water throughout the day.</li>
+                <li>Limit sugar and processed food intake.</li>
+                <li>Have a light dinner at least two hours before sleeping.</li>
+                <li>Practice mindful eating — chew slowly and savor your food.</li>
+            </ul>
+        </section>
+
+        <section id="sleeping" class="card">
+            <h2>😴 Sleeping</h2>
+            <p>Good sleep is essential for a healthy mind and body. Follow these tips:</p>
+            <ul>
+                <li>Maintain a consistent sleep schedule.</li>
+                <li>Aim for 7-9 hours of sleep every night.</li>
+                <li>Avoid screen exposure at least an hour before bedtime.</li>
+                <li>Ensure your sleeping environment is dark, quiet, and cool.</li>
+                <li>Limit caffeine intake in the afternoon and evening.</li>
+                <li>Exercise regularly but not too close to bedtime.</li>
+                <li>Establish a relaxing bedtime routine.</li>
+                <li>Avoid heavy meals late at night.</li>
+                <li>Use a comfortable mattress and pillows for quality sleep.</li>
+            </ul>
+        </section>
+
+        <section id="position" class="card">
+            <h2>🧘 Position &amp; Posture</h2>
+            <p>Maintaining proper posture is crucial for long-term health. Follow these guidelines:</p>
+            <ul>
+                <li>Always sit with a straight back and shoulders relaxed.</li>
+                <li>Keep your feet flat on the ground while sitting.</li>
+                <li>Ensure your computer screen is at eye level.</li>
+                <li>Stand up and stretch every 30 minutes when working.</li>
+                <li>Use ergonomic furniture to support good posture.</li>
+                <li>Avoid slouching while sitting or walking.</li>
+                <li>Sleep with a pillow that supports your neck.</li>
+                <li>When lifting heavy objects, bend your knees instead of your back.</li>
+                <li>Practice posture exercises to strengthen core muscles.</li>
+            </ul>
+        </section>
+    </main>
+</body>
+</html>

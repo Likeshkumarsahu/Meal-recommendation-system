@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NourishAI — Meal Recommendation System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='nourishai.css') }}">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@100;200;300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/81beb005f5.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="navbar-logo">NourishAI</div>
+        <div class="menu-toggle">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <ul class="navbar-menu">
+            <li><a href="#home">HOME</a></li>
+            <li><a href="{{ url_for('rules') }}">RULES</a></li>
+            <li><a href="#services">SERVICES</a></li>
+            <li><a href="#about">ABOUT</a></li>
+            <li><a class="btn btn-nav" href="{{ url_for('main_html') }}">GET STARTED</a></li>
+        </ul>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">🍽️ Personalized Nutrition</span>
+            <h1>Personalized Meal Plans Just for You</h1>
+            <p>Discover the best meal recommendations based on your dietary needs and preferences.</p>
+            <div class="hero-actions">
+                <a href="{{ url_for('main_html') }}" class="btn">Get Started Free</a>
+                <a href="#services" class="btn btn-ghost">Learn More</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="services">
+        <div class="section-head">
+            <h2>Our Services</h2>
+            <p>Discover how NourishAI helps you plan healthy and delicious meals.</p>
+        </div>
+        <div class="service-list">
+            <div class="service-item">
+                <div class="service-icon">🥗</div>
+                <h3>Personalized Meal Plans</h3>
+                <p>Get meals tailored to your dietary preferences and lifestyle.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">📊</div>
+                <h3>Nutrition Insights</h3>
+                <p>Receive detailed nutritional breakdowns of each meal.</p>
+            </div>
+            <div class="service-item">
+                <div class="service-icon">🛒</div>
+                <h3>Grocery Assistance</h3>
+                <p>Generate a smart grocery list based on your meal plan.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="about">
+        <h4>About Us</h4>
+        <p>Welcome to NourishAI, your personal meal recommendation assistant! We make choosing what to eat easier by suggesting meals based on your preferences, dietary needs, and cravings.</p>
+        <div class="icons">
+            <i class="fa fa-facebook"></i>
+            <i class="fa fa-twitter"></i>
+            <i class="fa fa-instagram"></i>
+            <i class="fa fa-linkedin"></i>
+        </div>
+        <p class="footer-note">Made By Likesh Ku Sahu and Team</p>
+    </section>
+
+    <footer class="site-footer">
+        <p>© 2026 NourishAI · Eat Smart, Live Better</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
